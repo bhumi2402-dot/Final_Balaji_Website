@@ -1,0 +1,29 @@
+{% load static %}
+<form method="get" action="{% url 'enquiry_report' %}">
+    <label>Start Date:</label>
+    <input type="date" name="start_date" value="{{ start_date }}">
+    <label>End Date:</label>
+    <input type="date" name="end_date" value="{{ end_date }}">
+    <button type="submit">Filter</button>
+</form>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for enquiry in enquiries %}
+        <tr>
+            <td>{{ enquiry.name }}</td>
+            <td>{{ enquiry.email }}</td>
+            <td>{{ enquiry.subject }}</td>
+            <td>{{ enquiry.message }}</td>
+            <td>{{ enquiry.date }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No records found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
