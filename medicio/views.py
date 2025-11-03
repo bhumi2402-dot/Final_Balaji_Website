@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
-from .models import enquiry_table, Appointment
+from medicio.models import enquiry_table, Appointment
+# from .models import enquiry_table, Appointment
 from django.utils import timezone
 from datetime import datetime
 from django.contrib import messages
@@ -10,7 +11,7 @@ from django.contrib.auth.decorators import login_required
 
 # INDEX VIEW
 def index(request):
-    if not request.user.is_staff:
+    if request.user.is_staff:
         return redirect('login')
     return render(request, 'index.html')
 
@@ -76,8 +77,11 @@ def appointment_view(request):
         appointment.save()
 
         messages.success(request, "Appointment request submitted successfully.")
-        return redirect('home')  # Ensure 'home' matches your URL name for index
-    return render(request, 'index.html')
+        return redirect(index)   # make sure you have path('', views.index, name='home')
+
+    # ✅ for GET request → show appointment form/page
+    return render(request, 'appointment.html')
+
 
 
 # LOGIN VIEW
